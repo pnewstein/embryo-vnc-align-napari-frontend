@@ -1,11 +1,6 @@
 # embryo-vnc-align-napari-frontend
 
 [![License GNU GPL v3.0](https://img.shields.io/pypi/l/embryo-vnc-align-napari-frontend.svg?color=green)](https://github.com/pnewstein/embryo-vnc-align-napari-frontend/raw/main/LICENSE)
-[![PyPI](https://img.shields.io/pypi/v/embryo-vnc-align-napari-frontend.svg?color=green)](https://pypi.org/project/embryo-vnc-align-napari-frontend)
-[![Python Version](https://img.shields.io/pypi/pyversions/embryo-vnc-align-napari-frontend.svg?color=green)](https://python.org)
-[![tests](https://github.com/pnewstein/embryo-vnc-align-napari-frontend/workflows/tests/badge.svg)](https://github.com/pnewstein/embryo-vnc-align-napari-frontend/actions)
-[![codecov](https://codecov.io/gh/pnewstein/embryo-vnc-align-napari-frontend/branch/main/graph/badge.svg)](https://codecov.io/gh/pnewstein/embryo-vnc-align-napari-frontend)
-[![napari hub](https://img.shields.io/endpoint?url=https://api.napari-hub.org/shields/embryo-vnc-align-napari-frontend)](https://napari-hub.org/plugins/embryo-vnc-align-napari-frontend)
 [![npe2](https://img.shields.io/badge/plugin-npe2-blue?link=https://napari.org/stable/plugins/index.html)](https://napari.org/stable/plugins/index.html)
 [![Copier](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/copier-org/copier/master/img/badge/badge-grayscale-inverted-border-purple.json)](https://github.com/copier-org/copier)
 
@@ -48,8 +43,7 @@ pip install git+https://github.com/pnewstein/embryo-vnc-align-napari-frontend.gi
 
 ## Contributing
 
-Contributions are very welcome. Tests can be run with [tox], please ensure
-the coverage at least stays the same before you submit a pull request.
+Contributions are very welcome. 
 
 ## License
 
