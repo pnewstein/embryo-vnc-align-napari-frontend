@@ -136,7 +136,7 @@ class RotateVnc(QWidget):
         )
         self.cm.get_gui_background_function().add_widgets(layout)
         # Create get_gui_background_function for remote_gamma
-        self.submitted_coords = False
+        self.output_layers = []
         self.submit_coords = GuiBackgroundFunction[AddImageKwargs].create(
             "Submit coords",
             self.send_rotation_identification_request_thread,
@@ -266,19 +266,22 @@ class RotateVnc(QWidget):
         finally:
             file.unlink(missing_ok=True)
         yield "Done"
-        self.submitted_coords = True
         return out
 
     def add_image(self, kwargs: AddImageKwargs):
         """
         runs in main thread after eigher thread worker
         """
-        self.viewer.add_image(**kwargs)  # type: ignore
+        image = self.viewer.add_image(**kwargs)  # type: ignore
+        if isinstance(image, list):
+            self.output_layers.extend(image)
+        else:
+            self.output_layers.append(image)
 
     def send_apply_rotation_request_thread(
         self,
     ) -> Generator[str, None, AddImageKwargs]:
-        if not self.submitted_coords:
+        if len(self.output_layers) is None:
             raise RuntimeError("First submit coords")
         yield "writing file"
         regex_pattern = re.compile(r"^raw-(.+)-channel$")
@@ -288,7 +291,9 @@ class RotateVnc(QWidget):
         regex_match = re.match(regex_pattern, reference_layer.name)
         if regex_match is None:
             channel_name_map = {
-                l.name: l for l in self.viewer.layers if isinstance(l, Image)
+                l.name: l
+                for l in self.viewer.layers
+                if isinstance(l, Image) and l not in self.output_layers
             }
         else:
             channel_name_map = {}
