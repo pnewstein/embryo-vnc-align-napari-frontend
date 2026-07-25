@@ -70,7 +70,7 @@ def image_args_from_path(path: Path) -> AddImageKwargs:
     """
     with TiffFile(path) as tif:
         series = tif.series[0]
-        axes = series.get_axes()
+        axes = series.axes
         assert axes in ["CZYX", "ZYX"]
         first_page = series.pages[0]
         if first_page is None:
