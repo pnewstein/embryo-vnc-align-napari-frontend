@@ -98,9 +98,9 @@ def image_args_from_path(path: Path) -> AddImageKwargs:
                 "data": data,
                 "scale": scale,
                 "channel_axis": 0,
-                "name": channel_names[0],
+                "name": channel_names,
             }
-        return {"data": data, "scale": scale, "name": channel_names}
+        return {"data": data, "scale": scale, "name": channel_names[0]}
 
 
 def get_points_name_callback(
