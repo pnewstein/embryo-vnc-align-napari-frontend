@@ -352,7 +352,7 @@ class RotateVnc(QWidget):
         finally:
             multi_chan_path.unlink(missing_ok=True)
         file = Path(response.out)
-        yield "receive file"
+        yield "receiveing file"
         client.receive_file(file, file)
         logger.info(response)
         try:
