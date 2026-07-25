@@ -357,8 +357,9 @@ class RotateVnc(QWidget):
         logger.info(response)
         try:
             out = image_args_from_path(file)
-        finally:
+        except Exception as e:
             file.unlink(missing_ok=True)
+            raise e
         yield "Done"
         return out
 
